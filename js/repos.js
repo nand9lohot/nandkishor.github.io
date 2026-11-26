@@ -1,5 +1,8 @@
 const username = "nand9lohot"
 
+// add the topic "hide-from-portfolio" to a repo on GitHub to hide it.
+const excludedRepos = [username.toLowerCase()]
+
 const container = document.getElementById("repo-container")
 
 function topicClass(topic){
@@ -56,7 +59,12 @@ Accept:"application/vnd.github.mercy-preview+json"
 .then(repos => {
 
 repos
-.filter(repo => !repo.fork && !repo.name.endsWith(".github.io"))
+.filter(repo =>
+!repo.fork &&
+!repo.name.endsWith(".github.io") &&
+!excludedRepos.includes(repo.name.toLowerCase()) &&
+!(repo.topics || []).includes("hide-from-portfolio")
+)
 .sort((a,b) => new Date(b.updated_at) - new Date(a.updated_at))
 .forEach(repo => {
 
